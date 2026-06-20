@@ -83,8 +83,16 @@ Rules:
    batches, not pretend-continuous-perfection. Some drift is expected.
 4. **Diagrams are primarily a design tool** — highest value is before/while building a flow.
 
+**Flow doc status** (so we're honest about what's maintained):
+- `Design intent — for partner review` — drawn to align on the flow; not built yet.
+- `Agreed / frozen` — partner signed off; a decision record, no longer updated until built.
+- `Living` — flagship flow kept in sync with shipped code.
+
+Most flows are alignment artifacts that get frozen once agreed. Only flagship flows go `Living`.
+
 Current flows:
 - [`flows/estimate-to-invoice.md`](./flows/estimate-to-invoice.md) — RO → estimate → approval → invoice → payment
+- [`flows/estimate-workbench.md`](./flows/estimate-workbench.md) — **(partner's #1 pain)** evidence-backed estimating: similar jobs + parts prices so the mechanic can vet the number
 - [`flows/migration-import.md`](./flows/migration-import.md) — one-button Shopmonkey CSV import
 - [`flows/inspection-to-estimate.md`](./flows/inspection-to-estimate.md) — DVI findings become estimate lines
 - [`flows/ai-estimating.md`](./flows/ai-estimating.md) — **(future, V3)** call → transcript → auto-drafted estimate

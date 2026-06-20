@@ -1,5 +1,7 @@
 # Flow: Digital inspection → estimate line
 
+> **Status:** Design intent — for partner review.
+
 A tech performs a digital vehicle inspection (DVI) on a repair order. Red/yellow findings with photos
 are sent to the customer and can be turned into recommended estimate lines — the upsell engine.
 

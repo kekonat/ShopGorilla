@@ -1,5 +1,7 @@
 # Flow: One-button migration (Shopmonkey CSV import)
 
+> **Status:** Design intent — for partner review. Flagship flow → goes `Living` once built.
+
 A core differentiator. Shopmonkey lets a shop export its lists (customers, vehicles, history) to CSV.
 We ingest those exports into staging, map columns, validate, then commit — **idempotently**, so a
 re-run doesn't duplicate.

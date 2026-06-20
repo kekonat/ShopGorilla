@@ -1,5 +1,7 @@
 # Flow: Repair Order → Estimate → Approval → Invoice → Payment
 
+> **Status:** Design intent — for partner review. Flagship flow → goes `Living` once built.
+
 The core money flow. Shows why estimate and invoice are distinct objects: the invoice is generated
 from the approved estimate plus any added work, and is immutable once issued.
 
