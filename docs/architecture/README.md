@@ -54,24 +54,40 @@ revised. `invoice.source_estimate_id` preserves traceability.
 - **V2 (sellable):** Stripe payments, two-way SMS/email, scheduling/calendar, full DVI flow,
   **one-button migration**, free-trial flow, basic reporting.
 - **V3 (depth):** inventory & POs, time tracking & commissions, QuickBooks, auto VIN decode,
-  licensed parts catalogs + labor guides.
+  licensed parts catalogs + labor guides, **AI estimating** (call → auto-drafted estimate;
+  see [`flows/ai-estimating.md`](./flows/ai-estimating.md)).
 
-## Diagram discipline (how diagrams stay true)
+### Build-with-this-in-mind (decisions that serve the V3 AI vision now)
+- **Labor-hours flywheel:** capture *actual* labor hours on completed work from V1, not just
+  estimated hours. This builds a proprietary labor-time dataset that powers AI estimating and
+  becomes a data moat. (See domain model.)
+- **Estimate as a populatable structure:** the `estimate → service → line` model is the target the
+  AI fills in. No rework needed later — AI estimating is just another input method.
+- **Human-in-the-loop:** AI drafts, an advisor always reviews/edits before anything is sent.
 
-The whole point is to stop "one-off random stuff." Rules:
+## Diagram discipline (worth the tax, kept deliberately small)
 
-1. **Every cross-component flow has a sequence diagram** in `flows/<flow>.md` (Mermaid).
-2. **Flow-level, not function-level.** Diagram meaningful interactions across modules/services,
-   not individual functions (those rot instantly).
-3. **Updating the diagram is Definition-of-Done.** Any PR that changes a flow's behavior updates
-   its diagram in the same PR. Reviewers check diagram-vs-code.
-4. **Periodic drift audit.** The diagrams can be regenerated/verified against the actual code on
-   demand; drift gets flagged and fixed.
+Diagrams are a maintenance tax. We only pay it where value clearly exceeds cost. Comprehensive
+"every component has a diagram" coverage is a trap that becomes unpayable — we don't do that.
+
+**Diagram these (flagship flows only — complex, cross-cutting, or external deps):**
+the core money flow, migration, AI estimating, and anything with webhooks / ordering / idempotency.
+
+**Do NOT diagram:** simple CRUD, single-component logic, anything obvious from one file. Forcing a
+diagram there is pure tax that won't be maintained.
+
+Rules:
+1. **Flow-level, never function-level** (function diagrams rot instantly).
+2. **Updating the relevant diagram is Definition-of-Done** for any change to that flow.
+3. **The agent regenerates/verifies** diagrams against code on demand; drift is fixed in periodic
+   batches, not pretend-continuous-perfection. Some drift is expected.
+4. **Diagrams are primarily a design tool** — highest value is before/while building a flow.
 
 Current flows:
 - [`flows/estimate-to-invoice.md`](./flows/estimate-to-invoice.md) — RO → estimate → approval → invoice → payment
 - [`flows/migration-import.md`](./flows/migration-import.md) — one-button Shopmonkey CSV import
 - [`flows/inspection-to-estimate.md`](./flows/inspection-to-estimate.md) — DVI findings become estimate lines
+- [`flows/ai-estimating.md`](./flows/ai-estimating.md) — **(future, V3)** call → transcript → auto-drafted estimate
 
 ## System context (C4-ish)
 

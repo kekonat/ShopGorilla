@@ -31,6 +31,12 @@ Both hang off **RepairOrder** (the job), not each other.
   `status`, assigned_tech (membership), mileage_in, concern/complaint, promised_at, timestamps.
   - Default status flow: `new → estimating → awaiting_approval → approved → in_progress → completed → invoiced → paid → closed` (configurable later).
 
+> **Labor-hours flywheel (build this in from V1).** Capture *actual* labor hours on completed work
+> (`actual_hours` per `estimate_service`/`invoice_service`, or via time tracking), alongside the
+> `hours` quoted on the line. Storing estimated-vs-actual from day one builds a proprietary
+> labor-time dataset that later powers **AI estimating** (see `flows/ai-estimating.md`) and becomes
+> a data moat — your own history predicts labor better than a generic guide over time.
+
 ### Sales doc (estimate)
 Mirrors Shopmonkey's structure: an estimate groups lines into **services**, and the customer
 authorizes/declines at the **service** level (not line-by-line).
